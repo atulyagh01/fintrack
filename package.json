@@ -1,0 +1,19 @@
+{
+  "name": "fintrack-expense-tracker",
+  "version": "1.0.0",
+  "description": "A polished finance tracker with local auth, REST APIs, transaction management, filters, and dashboard insights.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "finance",
+    "expense-tracker",
+    "node",
+    "rest-api",
+    "dashboard"
+  ],
+  "author": "",
+  "license": "MIT"
+}

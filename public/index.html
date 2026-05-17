@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FinTrack - Expense Tracker</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">Ft</div>
+          <div>
+            <strong>FinTrack</strong>
+            <span>Expense Tracker</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <a href="#dashboard" class="active">Dashboard</a>
+          <a href="#transactions">Transactions</a>
+          <a href="#insights">Insights</a>
+        </nav>
+
+        <div class="account-card">
+          <span>Signed in as</span>
+          <strong id="accountName">Guest</strong>
+          <button id="switchAccountButton" type="button">Switch account</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="topbar">
+          <div>
+            <p class="eyebrow">Personal finance command center</p>
+            <h1>Track income, expenses, and balance with less friction.</h1>
+          </div>
+          <button id="openTransactionButton" type="button" class="primary-button">Add transaction</button>
+        </section>
+
+        <section id="dashboard" class="metric-grid">
+          <article class="metric income">
+            <span>Total income</span>
+            <strong id="incomeMetric">Rs 0</strong>
+          </article>
+          <article class="metric expense">
+            <span>Total expenses</span>
+            <strong id="expenseMetric">Rs 0</strong>
+          </article>
+          <article class="metric balance">
+            <span>Net balance</span>
+            <strong id="balanceMetric">Rs 0</strong>
+          </article>
+          <article class="metric">
+            <span>Savings rate</span>
+            <strong id="savingsMetric">0%</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Cash flow</p>
+                <h2>Monthly overview</h2>
+              </div>
+            </div>
+            <div id="barChart" class="bar-chart"></div>
+          </article>
+
+          <article id="insights" class="panel insight-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Insights</p>
+                <h2>Spending snapshot</h2>
+              </div>
+            </div>
+            <div class="donut-wrap">
+              <div id="donutChart" class="donut"></div>
+              <div id="topCategories" class="category-list"></div>
+            </div>
+          </article>
+        </section>
+
+        <section id="transactions" class="panel transaction-panel">
+          <div class="panel-heading table-heading">
+            <div>
+              <p class="eyebrow">Transaction management</p>
+              <h2>Add, edit, delete, and filter operations</h2>
+            </div>
+            <div class="filter-row">
+              <input id="searchInput" placeholder="Search transactions" />
+              <select id="typeFilter">
+                <option value="all">All types</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+              <select id="categoryFilter">
+                <option value="all">All categories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th class="amount-cell">Amount</th>
+                  <th class="action-cell">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="transactionRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="authDialog" class="dialog">
+      <form id="authForm" method="dialog">
+        <h2>Sign in to FinTrack</h2>
+        <p>Use any email for this local demo. Each email gets separate transactions.</p>
+        <label>
+          Name
+          <input name="name" placeholder="Atulya" required />
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" placeholder="you@example.com" required />
+        </label>
+        <button class="primary-button" type="submit">Continue</button>
+      </form>
+    </dialog>
+
+    <dialog id="transactionDialog" class="dialog">
+      <form id="transactionForm" method="dialog">
+        <div class="dialog-heading">
+          <h2 id="transactionDialogTitle">Add transaction</h2>
+          <button id="closeTransactionButton" type="button" class="ghost-button">Close</button>
+        </div>
+
+        <input type="hidden" name="id" />
+        <div class="segmented" role="group" aria-label="Transaction type">
+          <label>
+            <input type="radio" name="type" value="expense" checked />
+            <span>Expense</span>
+          </label>
+          <label>
+            <input type="radio" name="type" value="income" />
+            <span>Income</span>
+          </label>
+        </div>
+
+        <label>
+          Description
+          <input name="note" placeholder="Groceries, salary, rent..." required />
+        </label>
+        <label>
+          Amount
+          <input name="amount" type="number" min="1" step="0.01" placeholder="2500" required />
+        </label>
+        <label>
+          Category
+          <select name="category" required></select>
+        </label>
+        <label>
+          Date
+          <input name="date" type="date" required />
+        </label>
+
+        <button class="primary-button" type="submit">Save transaction</button>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
